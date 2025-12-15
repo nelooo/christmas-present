@@ -9,6 +9,26 @@ document.addEventListener('DOMContentLoaded', () => {
     const optionsContainer = document.getElementById('options-container');
     const feedback = document.getElementById('feedback');
     const progressBar = document.getElementById('progress');
+    const themeButtons = document.querySelectorAll('.theme-card');
+
+    // Theme Selection Logic
+    themeButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const theme = btn.getAttribute('data-theme');
+
+            // Apply theme to body
+            document.body.className = ''; // Clear existing
+            document.body.classList.add(`theme-${theme}`);
+
+            // Visual feedback on selection
+            themeButtons.forEach(b => b.style.opacity = '0.5');
+            btn.style.opacity = '1';
+            btn.style.transform = 'scale(1.05)';
+
+            // Show start button
+            startBtn.classList.remove('hidden');
+        });
+    });
 
     const questions = [
         {
@@ -71,9 +91,20 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentQuestionIndex = 0;
 
     startBtn.addEventListener('click', () => {
-        welcomeScreen.classList.remove('active');
-        quizContainer.classList.add('active');
-        loadQuestion();
+        // Animation out
+        welcomeScreen.style.opacity = '0';
+        setTimeout(() => {
+            welcomeScreen.classList.remove('active');
+            welcomeScreen.style.display = 'none'; // Ensure it's gone
+
+            quizContainer.classList.add('active');
+            quizContainer.style.opacity = '0';
+            setTimeout(() => {
+                quizContainer.style.opacity = '1';
+            }, 50);
+
+            loadQuestion();
+        }, 500);
     });
 
     function loadQuestion() {
@@ -82,6 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
         questionText.textContent = currentQuestion.question;
         optionsContainer.innerHTML = '';
         feedback.textContent = '';
+        feedback.className = 'feedback'; // Reset classes
 
         // Update progress bar
         const progressPercent = (currentQuestionIndex / questions.length) * 100;
@@ -106,7 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (selectedIndex === currentQuestion.answer) {
             buttons[selectedIndex].classList.add('correct');
             feedback.textContent = "Correct! Proceeding...";
-            feedback.style.color = "#27ae60";
+            feedback.style.color = "var(--success-color)"; // Use variable
 
             setTimeout(() => {
                 currentQuestionIndex++;
@@ -115,16 +147,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 } else {
                     finishQuiz();
                 }
-            }, 1500);
+            }, 1200);
         } else {
             buttons[selectedIndex].classList.add('wrong');
             feedback.textContent = "Incorrect. Try again.";
-            feedback.style.color = "#c0392b";
+            feedback.style.color = "var(--error-color)"; // Use variable
 
-            // Re-enable buttons after a short delay so they can try again?
-            // Or maybe just show the correct one and move on?
-            // "Intensive training" might imply you have to get it right.
-            // Let's let them try again after 1 second.
             setTimeout(() => {
                  buttons.forEach(btn => {
                      btn.disabled = false;
@@ -138,6 +166,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function finishQuiz() {
         quizContainer.classList.remove('active');
         successScreen.classList.add('active');
-        // Confetti or sound could go here
+        // Final progress bar fill
+        progressBar.style.width = '100%';
     }
 });
