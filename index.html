@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intensive English Training</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Welcome Screen -->
+        <div id="welcome-screen" class="screen active">
+            <h1>Intensive English Training Program</h1>
+            <p>Welcome, student. You are about to undergo a rigorous evaluation of your English proficiency.</p>
+            <p>You must complete 5 modules to access the confidential documents.</p>
+            <button id="start-btn" class="btn">Begin Assessment</button>
+        </div>
+
+        <!-- Quiz Container -->
+        <div id="quiz-container" class="screen">
+            <div class="progress-bar">
+                <div id="progress" class="progress"></div>
+            </div>
+            <div id="question-box">
+                <h2 id="module-title">Module 1</h2>
+                <p id="question-text">Question goes here...</p>
+                <div id="options-container">
+                    <!-- Options will be injected here -->
+                </div>
+                <div id="feedback" class="feedback"></div>
+            </div>
+        </div>
+
+        <!-- Success Screen -->
+        <div id="success-screen" class="screen">
+            <h1>Assessment Complete</h1>
+            <p>Congratulations. You have demonstrated exceptional proficiency.</p>
+            <p>Accessing confidential files...</p>
+            <div class="pdf-container">
+                <iframe src="assets/surprise.pdf" width="100%" height="500px">
+                    This browser does not support PDFs. Please download the PDF to view it: <a href="assets/surprise.pdf">Download PDF</a>
+                </iframe>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
